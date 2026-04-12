@@ -100,6 +100,8 @@ document.getElementById("btnConfirmarValoracion").onclick = async () => {
 
   const botin = game.generarBotin(lecturaEnFoco.paginas);
 
+    await ui.animarResultadoBotin(botin);
+
   // 2. Guardar en Base de Datos
   await api.actualizarPerfilUsuarioDB(usuarioActual.uid, {
     ...resultadoRPG,

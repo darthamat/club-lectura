@@ -96,3 +96,73 @@ export function precargarFormulario(libro) {
   elementos.formulario.paginas.value = libro.paginas;
   elementos.formulario.portada.src = libro.portadaUrl || "https://via.placeholder.com/120x180";
 }
+
+export function pintarInventario(objetosIds) {
+  const panel = document.getElementById("panelMochila");
+  if (!panel) return;
+
+  panel.innerHTML = "";
+  const todosLosItems = [...OBJETOS_RAROS, ...OBJETOS_LEGENDARIOS];
+
+  const misObjetos = todosLosItems.filter(item => objetosIds?.includes(item.id));
+
+  misObjetos.forEach(obj => {
+    const div = document.createElement("div");
+    div.className = "item-mochila";
+    div.title = obj.descripcion;
+    div.innerHTML = `
+      <span class="item-icono">${obj.icono || '✨'}</span>
+      <span class="item-nombre">${obj.titulo}</span>
+    `;
+    panel.appendChild(div);
+  });
+}
+
+/**
+ * Muestra una animación de dados/cofre y revela el botín
+ */
+export function animarResultadoBotin(botin) {
+  return new Promise((resolve) => {
+    // 1. Crear el overlay de la animación
+    const overlay = document.createElement("div");
+    overlay.className = "loot-overlay";
+    overlay.innerHTML = `
+      <div class="loot-box-anim">
+        <div class="dice">🎲</div>
+        <p class="anim-text">Tirando dados de suerte...</p>
+      </div>
+    `;
+    document.body.appendChild(overlay);
+
+    // 2. Esperar 2 segundos (la "animación")
+    setTimeout(() => {
+      const box = overlay.querySelector(".loot-box-anim");
+
+      if (botin.objeto) {
+        // Si ganó un objeto
+        box.innerHTML = `
+          <div class="prize-reveal item-sparkle">
+            <span class="prize-icon">${botin.objeto.icono}</span>
+            <h3>¡HAS ENCONTRADO ALGO!</h3>
+            <p>${botin.objeto.titulo}</p>
+            <button id="btnCerrarLoot">¡A la mochila!</button>
+          </div>
+        `;
+      } else {
+        // Si solo ganó monedas
+        box.innerHTML = `
+          <div class="prize-reveal">
+            <span class="prize-icon">💰</span>
+            <h3>+${botin.monedas} Marcapáginas</h3>
+            <button id="btnCerrarLoot">Continuar</button>
+          </div>
+        `;
+      }
+
+      document.getElementById("btnCerrarLoot").onclick = () => {
+        overlay.remove();
+        resolve(); // Avisamos que la animación terminó
+      };
+    }, 2000);
+  });
+}
