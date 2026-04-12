@@ -125,3 +125,34 @@ document.getElementById("btnReto").onclick = async () => {
     btnRegistrar.classList.add("btn-oro");
   }
 };
+
+// --- LÓGICA DE NAVEGACIÓN DEL INDEX ---
+
+document.addEventListener("DOMContentLoaded", () => {
+  // Botón "Acceder"
+  const btnLogin = document.getElementById("btnLoginPage");
+  if (btnLogin) {
+    btnLogin.onclick = () => {
+      window.location.href = "login.html";
+    };
+  }
+
+  // Botón "Registrar nueva cuenta"
+  const btnRegister = document.getElementById("btnRegisterPage");
+  if (btnRegister) {
+    btnRegister.onclick = () => {
+      window.location.href = "registro.html";
+    };
+  }
+
+  // Botón "¡Quiero apuntarme!" o "Aceptar Reto" del Index
+  const btnApuntar = document.getElementById("btnIrAlLector") || document.getElementById("btnReto");
+  if (btnApuntar) {
+    btnApuntar.onclick = () => {
+      // Si el usuario no está logueado, lo mandamos a registro
+      // Si está logueado, lo mandamos al lector
+      // Por ahora, para la V2, mandémoslo a registro para que cree su personaje
+      window.location.href = "registro.html";
+    };
+  }
+});
