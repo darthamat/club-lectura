@@ -3,38 +3,135 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>El Puente de la Muerte · Club Frinchiken</title>
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="rpg.css">
-  <title>Nueva Aventura - Registro</title>
+
+  <style>
+    /* Mantenemos tu estilo original que está genial */
+    body {
+      font-family: 'Crimson Text', serif; /* Un toque más medieval */
+      background: #111;
+      color: #eee;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+
+    .registro-container {
+      background: #1c1c1c;
+      border-radius: 12px;
+      max-width: 420px;
+      width: 90%;
+      padding: 25px;
+      box-shadow: 0 0 30px rgba(0,0,0,0.8);
+      text-align: center;
+      border: 2px solid #cfa44a; /* Un borde dorado para el Guardián */
+    }
+
+    .registro-container img {
+      width: 100%;
+      border-radius: 10px;
+      margin-bottom: 15px;
+      border: 1px solid #444;
+    }
+
+    .registro-container h2 {
+      font-size: 1.6em;
+      margin-bottom: 5px;
+      color: #fff;
+    }
+
+    .registro-container em {
+      color: #cfa44a;
+      font-size: 0.95em;
+      display: block;
+      margin-bottom: 15px;
+    }
+
+    input {
+      width: 100%;
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: 6px;
+      border: 1px solid #333;
+      font-size: 1em;
+      background: #2a2a2a;
+      color: white;
+      box-sizing: border-box; /* Importante para que no se salga del contenedor */
+    }
+
+    input:focus {
+      outline: none;
+      border-color: #cfa44a;
+      background: #333;
+    }
+
+    button {
+      width: 100%;
+      margin-top: 20px;
+      padding: 14px;
+      border: none;
+      border-radius: 8px;
+      background: #cfa44a;
+      color: #000;
+      font-weight: bold;
+      font-size: 1.1em;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #e6be6b;
+      transform: translateY(-2px);
+    }
+
+    .login-link {
+      margin-top: 15px;
+      font-size: 0.85em;
+    }
+
+    .login-link a {
+      color: #cfa44a;
+      text-decoration: none;
+    }
+
+    #errorMsg {
+      margin-top: 10px;
+      color: #ff6b6b;
+      font-weight: bold;
+    }
+  </style>
 </head>
-<body class="auth-bg">
-  <div class="auth-card">
-    <div class="pergamino-header">
-      <h2>✨ Crear Nuevo Héroe</h2>
-      <p>Únete a la expedición y empieza a ganar XP.</p>
-    </div>
 
-    <form id="registerForm" class="rpg-form">
-      <div class="input-group">
-        <label>Nombre del Personaje</label>
-        <input type="text" id="regNombre" required placeholder="Ej: Lector Indómito">
-      </div>
-      <div class="input-group">
-        <label>Correo Electrónico</label>
-        <input type="email" id="regEmail" required placeholder="mago@biblioteca.com">
-      </div>
-      <div class="input-group">
-        <label>Contraseña</label>
-        <input type="password" id="regPassword" required minlength="6">
-      </div>
-      <button type="submit" class="btn-oro btn-full">Forjar Cuenta</button>
-    </form>
+<body>
 
-    <div class="auth-footer">
-      <p>¿Ya eres miembro? <a href="login.html">Inicia sesión</a></p>
-    </div>
+<div class="registro-container">
+
+  <img src="assets/bridge_of_death.jpg" alt="Bridge of Death - Monty Python">
+
+  <h2>🧙‍♂️ What is your name?</h2>
+  <em>"Stop! Who would cross the Bridge of Death must answer me these questions three, ere the other side he see..."</em>
+
+  <form id="registerForm">
+    <input type="text" id="regNombreReal" placeholder="Tu nombre real (Sir Lancelot...)" required>
+    <input type="text" id="regNombrePersonaje" placeholder="Nombre de tu héroe (opcional)">
+    <input type="email" id="regEmail" placeholder="Tu correo electrónico" required>
+    <input type="password" id="regPassword" placeholder="Contraseña secreta" required minlength="6">
+
+    <button type="submit" id="btnRegister">Responder al Guardián</button>
+  </form>
+
+  <p id="errorMsg"></p>
+
+  <div class="login-link">
+    ¿Ya conoces la velocidad de vuelo de una golondrina? <br>
+    <a href="login.html">Inicia sesión aquí</a>
   </div>
 
-  <script type="module" src="js/auth.js"></script>
+</div>
+
+<script type="module" src="js/auth.js"></script>
 </body>
 </html>
