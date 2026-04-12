@@ -1,4 +1,5 @@
 import { renderizarEstrellas } from './utils.js'; // O donde decidas poner las estrellas
+import { reproducirSonido, detenerSonido } from './audio.js';
 
 // --- SELECTORES DEL DOM ---
 const elementos = {
@@ -123,38 +124,63 @@ export function pintarInventario(objetosIds) {
  */
 export function animarResultadoBotin(botin) {
   return new Promise((resolve) => {
-    // 1. Crear el overlay de la animación
+    // 1. Iniciar sonido de dados
+    reproducirSonido('dados');
+
+    // 2. Crear el overlay de la animación
     const overlay = document.createElement("div");
     overlay.className = "loot-overlay";
     overlay.innerHTML = `
       <div class="loot-box-anim">
-        <div class="dice">🎲</div>
-        <p class="anim-text">Tirando dados de suerte...</p>
+        <div class="dice">🎲🎲</div>
+        <p class="anim-text">Consultando al destino...</p>
       </div>
     `;
     document.body.appendChild(overlay);
 
-    // 2. Esperar 2 segundos (la "animación")
+    // 3. Esperar 2.5 segundos (la "animación de suspenso")
     setTimeout(() => {
+      // Detener sonido de dados
+      detenerSonido('dados');
+
       const box = overlay.querySelector(".loot-box-anim");
+      let claseBrillo = "";
 
       if (botin.objeto) {
-        // Si ganó un objeto
+        // --- GANÓ UN OBJETO ---
+        const rareza = botin.objeto.rareza; // 'raro' o 'legendario'
+        claseBrillo = rareza === 'legendario' ? 'brillo-legendario' : 'brillo-raro';
+
+        // Sonido de fanfarria según rareza
+        reproducirSonido(rareza === 'legendario' ? 'objetoLegendario' : 'objetoRaro');
+
+        // Lanzar confeti/brillos con canvas-confetti
+        lanzarEfectoVisual(rareza);
+
         box.innerHTML = `
-          <div class="prize-reveal item-sparkle">
-            <span class="prize-icon">${botin.objeto.icono}</span>
-            <h3>¡HAS ENCONTRADO ALGO!</h3>
-            <p>${botin.objeto.titulo}</p>
-            <button id="btnCerrarLoot">¡A la mochila!</button>
+          <div class="prize-reveal ${claseBrillo}">
+            <span class="prize-icon ${rareza === 'legendario' ? 'icon-anim-pulse' : ''}">
+              ${botin.objeto.icono}
+            </span>
+            <h3>¡HAS ENCONTRADO UN TESORO!</h3>
+            <p class="prize-rareza">Rareza: ${rareza.toUpperCase()}</p>
+            <p class="prize-titulo">${botin.objeto.titulo}</p>
+            <button id="btnCerrarLoot" class="btn-mochila btn-${rareza}">¡A la mochila!</button>
           </div>
         `;
       } else {
-        // Si solo ganó monedas
+        // --- SOLO MONEDAS ---
+        reproducirSonido('monedas');
+
+        // Efecto visual más simple (un poco de confeti dorado)
+        lanzarConfetiMonedas();
+
         box.innerHTML = `
           <div class="prize-reveal">
-            <span class="prize-icon">💰</span>
+            <span class="prize-icon pulse">💰💰💰</span>
             <h3>+${botin.monedas} Marcapáginas</h3>
-            <button id="btnCerrarLoot">Continuar</button>
+            <p>Tu prestigio aumenta...</p>
+            <button id="btnCerrarLoot" class="btn-continuar">Continuar</button>
           </div>
         `;
       }
@@ -163,6 +189,61 @@ export function animarResultadoBotin(botin) {
         overlay.remove();
         resolve(); // Avisamos que la animación terminó
       };
-    }, 2000);
+    }, 2500);
+  });
+}
+
+// -------------------------------------------------------------------
+// --- FUNCIONES AUXILIARES PARA EFECTOS VISUALES (Canvas-Confetti) ---
+// -------------------------------------------------------------------
+
+function lanzarEfectoVisual(rareza) {
+  if (!window.confetti) return;
+
+  if (rareza === 'legendario') {
+    // Brillos masivos y dorados
+    var duration = 2 * 1000;
+    var end = Date.now() + duration;
+
+    (function frame() {
+      confetti({
+        particleCount: 10,
+        angle: 60,
+        spread: 55,
+        origin: { x: 0 },
+        colors: ['#ffd700', '#ffffff', '#ff00ff'] // Oro, blanco, purpura
+      });
+      confetti({
+        particleCount: 10,
+        angle: 120,
+        spread: 55,
+        origin: { x: 1 },
+        colors: ['#ffd700', '#ffffff', '#ff00ff']
+      });
+
+      if (Date.now() < end) {
+        requestAnimationFrame(frame);
+      }
+    }());
+  } else {
+    // Confeti púrpuras/azules para objetos raros
+    confetti({
+      particleCount: 100,
+      spread: 70,
+      origin: { y: 0.6 },
+      colors: ['#9933ff', '#3366ff', '#ffffff']
+    });
+  }
+}
+
+function lanzarConfetiMonedas() {
+  if (!window.confetti) return;
+  // Solo unas pocas partículas amarillas/doradas
+  confetti({
+    particleCount: 40,
+    angle: 90,
+    spread: 30,
+    origin: { y: 0.8 },
+    colors: ['#ffd700', '#ffff99']
   });
 }

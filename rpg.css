@@ -1,0 +1,51 @@
+/* Brillos según rareza */
+.brillo-raro {
+  text-shadow: 0 0 15px #9933ff, 0 0 25px #ffffff;
+}
+
+.brillo-legendario {
+  text-shadow: 0 0 20px #ffd700, 0 0 40px #ff00ff, 0 0 60px #ffffff;
+  animation: brilloPulse 1.5s infinite;
+}
+
+@keyframes brilloPulse {
+  0%, 100% { text-shadow: 0 0 20px #ffd700, 0 0 40px #ff00ff; }
+  50% { text-shadow: 0 0 30px #ffd700, 0 0 60px #ffffff; }
+}
+
+/* Animaciones para los iconos */
+.icon-anim-pulse {
+  animation: iconPulse 0.6s ease-out;
+}
+
+@keyframes iconPulse {
+  0% { transform: scale(0.5); }
+  50% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+/* Estilos extra para la tarjeta del premio */
+.prize-titulo {
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin: 10px 0;
+}
+
+.prize-rareza {
+  font-size: 0.9rem;
+  opacity: 0.8;
+  letter-spacing: 2px;
+}
+
+/* Botones de mochila según rareza */
+.btn-mochila {
+  padding: 10px 25px;
+  border: none;
+  border-radius: 20px;
+  color: white;
+  cursor: pointer;
+  margin-top: 15px;
+}
+
+.btn-raro { background: linear-gradient(to right, #9933ff, #3366ff); }
+.btn-legendario { background: linear-gradient(to right, #ffd700, #ff00ff); }
