@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="lector.css">
+  <link rel="stylesheet" href="rpg.css"> <title>Club de Lectura Frinchiken - Lector</title>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+
+<div class="hud">
+  <header class="hud-header">
+    <button id="btnLogout" class="btn-secundario">🚪 Salir</button>
+    <div class="botones-admin" id="adminPanel" style="display:none;">
+      <select id="selectAdmin"></select>
+      <button id="btn-asignar-admin">👑 Elegir Retador</button>
+      <button id="btn-nuevo-reto">📖 Nuevo reto</button>
+    </div>
+  </header>
+
+  <section class="player-card">
+    <div class="avatar-section">
+      <label class="avatar-wrapper">
+        <img id="avatarImg" src="./assets/avatar.png" class="avatar" alt="Avatar">
+        <input type="file" id="avatarInput" accept="image/*" hidden>
+      </label>
+      <div class="player-info">
+        <h2 id="nombrePersonaje">Cargando...</h2>
+        <p>Clase: <span id="clasePersonaje">Guerrero de Papel</span></p>
+        <div class="xp-container">
+          <div class="xp-bar"><div class="xp-fill" id="barraXP"></div></div>
+          <small id="xpUsuario">0 / 100 XP</small>
+        </div>
+        <p>⭐ Prestigio: <span id="usuarioPrestigio">0</span></p>
+        <button id="btnMochila" class="btn-inventory">🎒 Abrir Mochila</button>
+      </div>
+    </div>
+  </section>
+
+  <div id="panelMochila" class="panel-mochila hidden">
+    <div class="mochila-content">
+      <button id="btnCloseMochila" class="close-btn">×</button>
+      <h2>🎒 Alforjas del Aventurero</h2>
+
+      <div class="inventario-tabs">
+        <div class="equipo">
+          <h3>⚔ Objetos Activos</h3>
+          <div id="equipoObjetos" class="grid-items"></div>
+        </div>
+        <div class="inventario">
+          <h3>📦 Tesoros y Marcapáginas</h3>
+          <p>💰 Monedas: <span id="usuarioMonedas">0</span></p>
+          <div id="inventarioGrid" class="grid-items"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="panels-container">
+    <div class="panel stats-panel">
+      <h3>📊 Atributos</h3>
+      <div class="stats-grid">
+        <div class="stat">Fuerza: <span id="statFuerza">10</span></div>
+        <div class="stat">Agilidad: <span id="statAgilidad">10</span></div>
+        <div class="stat">Inteligencia: <span id="statInteligencia">10</span></div>
+        <div class="stat">Sabiduría: <span id="statSabiduria">10</span></div>
+      </div>
+
+      <div class="bars-section">
+        <div class="stat-bar-group">
+          <label>🧠 Mente</label>
+          <div class="barra-stat"><div class="barra-fill" id="statMente" style="width: 100%"></div></div>
+        </div>
+        <div class="stat-bar-group">
+          <label>❤️ Corazón</label>
+          <div class="barra-stat"><div class="barra-fill" id="statCorazon" style="width: 100%"></div></div>
+        </div>
+        <div class="stat-bar-group">
+          <label>😫 Fatiga</label>
+          <div class="barra-stat"><div class="barra-fill color-fatiga" id="statFatiga" style="width: 0%"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel logros-panel">
+      <h3>🏆 Salón de la Fama</h3>
+      <div id="feedLogros" class="logros-scroll"></div>
+    </div>
+  </section>
+
+  <section class="panel registro-lectura">
+    <h2>📚 Iniciar Nueva Aventura</h2>
+    <div class="registro-header">
+      <button class="btn-reto-especial" id="btnReto">📖 Reto Mensual</button>
+      <div class="buscador-google">
+        <input id="busquedaLibro" type="text" placeholder="Buscar en la gran biblioteca..." />
+        <button id="btnBuscar">🔍</button>
+      </div>
+    </div>
+
+    <ul id="resultados" class="resultados-busqueda hidden"></ul>
+
+    <div class="libro-preview">
+      <img id="portadaLibro" src="https://via.placeholder.com/120x180" alt="Portada" />
+      <div class="form-datos">
+        <input type="text" id="titulo" placeholder="Título">
+        <input type="text" id="autor" placeholder="Autor/a">
+        <div class="row">
+          <input type="number" id="paginas" placeholder="Páginas">
+          <select id="comboCategorias">
+            <option value="">Categoría</option>
+            <option value="Fantasía">Fantasía</option>
+            <option value="Terror">Terror</option>
+            <option value="Ciencia Ficción">Ciencia Ficción</option>
+            <option value="Romántica">Romántica</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="acciones-form">
+      <button id="btnLimpiar" class="btn-secundario">Limpiar</button>
+      <button id="btnRegistrar" class="btn-principal">📘 Comenzar Lectura</button>
+    </div>
+  </section>
+
+  <section class="panel biblioteca-activa">
+    <h3>📖 Libros en Curso</h3>
+    <div id="panelRetos" class="retos-activos-container"></div>
+    <div id="listaLecturas" class="lecturas-grid">
+      </div>
+  </section>
+</div>
+
+<div id="modalValoracion" class="modal hidden">
+  <div class="modal-content card-rpg">
+    <h3>📘 ¡Misión Cumplida!</h3>
+    <p>Puntúa tu experiencia:</p>
+    <div class="estrellas-interactivas" id="estrellasContainer">
+      </div>
+    <p class="nota-valor">Puntuación: <span id="notaValoracion">0</span>/10</p>
+    <textarea id="comentarioLectura" placeholder="Escribe tus memorias de este libro..."></textarea>
+    <div class="modal-acciones">
+      <button id="btnCancelarValoracion" class="btn-secundario">Cerrar</button>
+      <button id="btnConfirmarValoracion" class="btn-oro">Tirar Dados y Cobrar 🎲</button>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="js/main.js"></script>
+
+</body>
+</html>

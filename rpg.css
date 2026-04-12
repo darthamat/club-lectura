@@ -49,3 +49,59 @@
 
 .btn-raro { background: linear-gradient(to right, #9933ff, #3366ff); }
 .btn-legendario { background: linear-gradient(to right, #ffd700, #ff00ff); }
+
+/* Fondo con textura de mapa o madera */
+.auth-bg {
+  background-color: #2c1e14;
+  background-image: url('https://www.transparenttextures.com/patterns/dark-leather.png');
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
+  font-family: 'Crimson Text', serif; /* Una fuente clásica queda genial */
+}
+
+/* Tarjeta estilo Pergamino */
+.auth-card {
+  background: #f4e4bc;
+  padding: 40px;
+  border-radius: 5px;
+  box-shadow: 0 0 20px rgba(0,0,0,0.5), inset 0 0 50px rgba(139, 69, 19, 0.2);
+  border: 10px solid #8b4513;
+  border-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='50' height='50'%3E%3Crect width='50' height='50' fill='%238b4513'/%3E%3Cpath d='M0 0l50 50M50 0L0 50' stroke='%235d2e0a' stroke-width='2'/%3E%3C/svg%3E") 10;
+  max-width: 400px;
+  width: 90%;
+}
+
+.pergamino-header h2 {
+  color: #5d2e0a;
+  text-align: center;
+  text-transform: uppercase;
+  margin-top: 0;
+}
+
+.rpg-form label {
+  display: block;
+  font-weight: bold;
+  color: #5d2e0a;
+  margin-bottom: 5px;
+}
+
+.rpg-form input {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 20px;
+  border: 2px solid #8b4513;
+  background: rgba(255, 255, 255, 0.5);
+  box-sizing: border-box;
+}
+
+.btn-full {
+  width: 100%;
+  padding: 15px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  cursor: pointer;
+}

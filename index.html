@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="rpg.css">
+  <title>Club de Lectura Frinchiken | Inicio</title>
+</head>
+<body class="landing-page">
+
+  <header class="top-bar">
+    <div class="logo">📚 Club Frinchiken</div>
+    <nav class="auth-nav">
+      <button id="btnLoginPage" class="btn-nav">Acceder</button>
+      <button id="btnRegisterPage" class="btn-nav gold">Registrar Cuenta</button>
+    </nav>
+  </header>
+
+  <section class="hero-reto">
+    <div class="hero-overlay">
+      <h1>===+++--- RETO ACTUAL ---+++===</h1>
+      <div id="contenedorReto" class="reto-presentacion">
+        <div class="reto-visual">
+          <img id="portada" src="./assets/default-book.png" alt="Portada del reto">
+          <div class="sello-reto">RETO MENSUAL</div>
+        </div>
+        <div class="reto-info">
+          <h2 id="titulo">Cargando libro sagrado...</h2>
+          <h3 id="autor"></h3>
+          <p class="descripcion-reto">
+            Únete a la expedición de este mes. Lee este libro para ganar
+            <strong>Experiencia (XP)</strong> única y subir de nivel.
+          </p>
+          <button id="btnIrAlLector" class="btn-accion">¡Quiero participar!</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="comunidad-grid">
+
+    <section id="hallOfFame" class="panel-home">
+      <h2>🏆 TRONO DE HIERRO</h2>
+      <p class="subtitle">Los lectores con más prestigio del reino</p>
+      <div id="ranking" class="ranking-preview">
+        </div>
+    </section>
+
+    <section class="panel-home">
+      <h2>📜 Crónicas del Club</h2>
+      <div class="actividad-container">
+        <div id="logro-dinamico" class="feed-logros-mini">
+           </div>
+        <hr>
+        <div id="comentarios-home" class="comentarios-preview">
+          </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer-simple">
+    <p>&copy; 2026 Club de Lectura Frinchiken - Lee, sube de nivel, domina.</p>
+  </footer>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
