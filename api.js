@@ -1,20 +1,4 @@
-import {
-  getFirestore,
-  doc,
-  getDoc,
-  setDoc,
-  addDoc,
-  updateDoc,
-  deleteDoc,
-  collection,
-  query,
-  where,
-  getDocs,
-  serverTimestamp
-} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
-import { app } from "./firebaseConfig.js";
-
-const db = getFirestore(app);
+import { db } from "./firebaseConfig.js";
 
 // ---------------- LECTURAS ----------------
 
